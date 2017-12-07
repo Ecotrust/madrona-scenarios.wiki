@@ -1,5 +1,10 @@
 # Updating MarinePlanner with new planning units
 
+------------------------------------------------
+## The notes below were for the refactored version of this module included in OFR and EFH. As they are rewritten as a generic, independent module I will move/edit notes above this line.
+------------------------------------------------
+
+
 ## Inspect shapefile
 
  Check out the delivered shapefile with `ogrinfo` and/or `qgis` to make sure everything is in web mercator and generally checks out.
