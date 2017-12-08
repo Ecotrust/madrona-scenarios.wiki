@@ -41,6 +41,9 @@ If scenarios are to be defined by a collection of planning units the meet a user
          * `scenarios_form.js`
             * `function validate(step) {`
             * **NOTE**: there are a lot of knockout ties to mp-visualize/visualize/static/js/scenarios.js. This needs to be isolated and brought into madrona-scenarios.
+      * `templates/scenarios/form.html`
+      * `templates/scenarios/show.html`
+      * **NOTE:** These can be replaces by changing the 'form_template' and 'show_template' fields under 'Options' in your custom Scenarios model.
    * **OFR Process**
       * `media/js/scenarios.js`
          * `function scenarioFormModel`
