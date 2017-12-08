@@ -44,3 +44,5 @@ Be sure to make relevant edits to your custom app's urls.py file for each API en
 url(r'get_planningunits$', views.get_planningunits),
 ....
 ```
+
+Be sure to check out [Updating Planning Units](Updating-Planning-Units) for more info on how to load these and integrate the models.
