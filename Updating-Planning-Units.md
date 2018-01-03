@@ -29,7 +29,7 @@ If scenarios are to be defined by a collection of planning units the meet a user
          * You also need to override serialize_attributes to report on the filters being applied:
             * `def serialize_attributes(self):`
          * If following the **MARCO** process rather than OFR, override the `run` method as well:
-            * `run_filters(self):`
+            * `run_filters(self, result):`
    * `forms.py`
       * `class CustomAppScenarioForm(scenarios.forms.ScenarioForm):`
          * Define your fields and widgets (borrowing from analysistools.widgets)
