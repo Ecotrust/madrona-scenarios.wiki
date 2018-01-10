@@ -46,3 +46,20 @@ url(r'get_planningunits$', views.get_planningunits),
 ```
 
 Be sure to check out [Updating Planning Units](Updating-Planning-Units) for more info on how to load these and integrate the models.
+
+# Demo and Testing Filters
+Scenarios has a built-in demo page, you can access it at /scenario/demo once you have scenarios installed.
+Of course, being a demo, you'll need to add planning-unit records, and the only attribute worth filtering on to create scenarios is area.
+
+As you create your custom planning units and scenarios, you will want to test these as well, and hijacking the demo page is the perfect place to test this out. There are two ways to do this:
+## Use custom settings
+Update your project's `settings.py` file to include:
+* GET_SCENARIOS_URL = a custom view endpoint to request all custom scenarios objects
+* SCENARIO_FORM_URL = a custom form for filtering your planning units into scenarios
+   * generally this uses madrona-features' API and looks like `'/features/{custom_scenario_model}/form/'`
+* SCENARIO_LINK_BASE = prefix for interacting with your scenario via the Madrona API:
+   * generally something like `'/features/{custom_scenario_model}/{module_name}_{custom_scenario_model}'`
+
+## Override the 'demo' view
+* Update your project's `urls.py` file to catch '/scenario/demo/$' and pass it to a custom view
+* copy/paste/edit the Scenario `demo` view as necessary into your custom module's `views.py` file.
