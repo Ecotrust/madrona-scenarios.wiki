@@ -42,6 +42,8 @@ class CustomPlanningUnit(PlanningUnit):
 Be sure to make relevant edits to your custom app's urls.py file for each API endpoint you wish to hit:
 ```
 url(r'get_planningunits$', views.get_planningunits),
+url(r'get_filter_count$', views.get_filter_count),
+url(r'get_filter_results$', views.get_filter_results),
 ....
 ```
 
