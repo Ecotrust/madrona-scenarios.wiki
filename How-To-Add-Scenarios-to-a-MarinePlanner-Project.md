@@ -22,7 +22,7 @@ class CustomScenario(Scenario):   ### This class can have any name to fit your n
         icon_url = 'a/url/that/is/probably/good/for/something.png'
         form = 'customapp.forms.ScenarioForm'   ### The Django form to be used for creating/editing scenarios
         form_template = 'customapp/form.html'   ### A template for displaying your form in the browser
-        show_template = 'customapp/show.html'   ### A template for viewing scenario details
+        show_template = 'customapp/show.html'   ### A template for viewing scenario details (default = 'scenarios/show.html')
 ```
 You will need to create your custom icon image, form, and templates. Vanilla examples can be found in this project.
 
@@ -37,8 +37,20 @@ If Planning Units are part of your Scenario-building workflow, you will need to 
 from scenarios.models import PlanningUnit
 
 class CustomPlanningUnit(PlanningUnit):
-    your_fields = ....
+    # your_fields = ....
 ```
+
+Add something similar to the following to your custom Scenarios model:
+```
+    def run_filters(self, query):
+        # logic to filter your custom PlanningUnits by your scenario's values
+        return query
+    
+    def run(self, result=None):
+        result = {CUSTOM_PLANNING_UNIT_MODEL}.objects.all()
+        return super(type(self), self).run(result)
+```
+
 Be sure to make relevant edits to your custom app's urls.py file for each API endpoint you wish to hit:
 ```
 url(r'get_planningunits$', views.get_planningunits),
